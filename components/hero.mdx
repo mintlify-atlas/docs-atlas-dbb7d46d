@@ -29,6 +29,8 @@ const useTypingEffect = (
 };
 ```
 
+The hook's parameter defaults (`typeSpeed = 150`, `deleteSpeed = 100`, `delay = 1000`) are the fallback values embedded in the function signature. The call site in `Hero` overrides all three with explicit arguments.
+
 The hook is called in `Hero` with these arguments:
 
 ```typescript
@@ -70,6 +72,12 @@ bg-[length:200%_200%] animate-gradient-shift
 ```
 
 ### Profile photo and glow ring
+
+The profile image is served from the GitHub avatar CDN:
+
+```text
+https://avatars.githubusercontent.com/u/130097149?v=4?s=400
+```
 
 The circular photo is wrapped in a `group` container that drives two simultaneous animations:
 

@@ -1,7 +1,7 @@
 ---
 title: "Component Hierarchy and Data Flow in Portfolio Moderno"
 sidebarTitle: "Components"
-description: "Maps each React component to its section ID, props, internal state, and animation pattern. Reference for understanding how Portfolio Moderno's UI is assembled."
+description: "Maps each React component to its section ID, props, internal state, and animation pattern. A reference for understanding Portfolio Moderno's UI assembly."
 ---
 
 Portfolio Moderno is assembled from six React components, each responsible for one discrete region of the page. Five of them (`Header`, `Hero`, `About`, `Projects`, `Contact`) are full-width sections, and one (`Footer`) is a simple signature bar. Every section component except `Header` follows the same visibility pattern: a `useRef` is attached to the outermost `<section>` element, and a native `IntersectionObserver` watches that element. The moment the section crosses a `0.1` threshold in the viewport, an `isVisible` flag flips to `true` and is never reset — producing a one-shot fade-in that fires as the user scrolls down the page.
@@ -85,7 +85,7 @@ Portfolio Moderno is assembled from six React components, each responsible for o
     | Angular | `FaAngular` (react-icons) | `text-red-600` |
     | Docker | `FaDocker` (react-icons) | `text-sky-500` |
     | Mongodb | `SiMongodb` (react-icons) | `text-green-500` |
-    | VSCode | `BiLogoVisualStudio` (react-icons) | `text-blue-500` |
+    | vscode | `BiLogoVisualStudio` (react-icons) | `text-blue-500` |
     | Postgresql | `SiPostgresql` (react-icons) | `text-blue-700` |
     | Notion | `PiNotionLogoBold` (react-icons) | `text-black dark:text-white` |
     | Vue.js | `FaVuejs` (react-icons) | `text-green-500` |

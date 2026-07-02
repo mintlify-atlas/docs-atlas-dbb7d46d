@@ -95,7 +95,7 @@ The `tsconfig.json` at the project root configures the TypeScript compiler for t
 | `noEmit` | `true` | TypeScript performs type-checking only; Vite's `esbuild` pipeline handles the actual transpilation. |
 | `allowJs` | `true` | Allows JavaScript files (such as `postcss.config.js`) to be included in the project without errors. |
 
-Note that the project does not enable `strict: true` — individual strict-mode flags such as `experimentalDecorators` are configured explicitly where needed.
+Note that the project does not enable `strict: true`. Options such as `experimentalDecorators` and `useDefineForClassFields` are configured independently where needed.
 
 ## Environment Variables
 

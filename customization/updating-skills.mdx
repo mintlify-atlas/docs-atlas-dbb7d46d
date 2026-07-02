@@ -1,10 +1,10 @@
 ---
 title: "Update the Skills Grid in Portfolio Moderno"
 sidebarTitle: "Updating Skills"
-description: "How to add, remove, and reorder technologies in the About section skills grid by editing the skills array and importing icons from react-icons."
+description: "How to add, remove, and reorder technologies in the About section skills grid by editing the skills array and importing icons from react-icons or SkillIcons."
 ---
 
-The skills grid in the About section is driven by a `skills: Skill[]` array defined at the top of `src/components/About.tsx`. Each entry in the array specifies the skill's display name, a react-icons component to render as the icon, and an optional Tailwind CSS color class applied to that icon. The grid automatically accommodates any number of entries by wrapping across rows.
+The skills grid in the About section is driven by a `skills: Skill[]` array defined at the top of `src/components/About.tsx`. The array currently contains 18 entries. Each entry specifies the skill's display name, an icon component to render, and an optional Tailwind CSS color class applied to that icon. The grid automatically accommodates any number of entries by wrapping across rows.
 
 ## The Skill Type
 
@@ -15,27 +15,42 @@ Each object in the `skills` array must conform to the `Skill` interface defined 
 </ParamField>
 
 <ParamField path="icon" type="React.FC<{ className?: string }>" required>
-  A react-icons component (or any functional component that accepts a `className` prop). The component is rendered at `h-10 w-10` size. All react-icons components satisfy this interface out of the box.
+  A functional component that accepts a `className` prop and renders the skill icon. This can be a component from `@/components/Icons/SkillIcons`, a direct react-icons component, or any other component matching this signature. The component is rendered at `h-10 w-10` size.
 </ParamField>
 
 <ParamField path="className" type="string">
   A Tailwind CSS utility class applied to the icon element to set its color (e.g., `'text-sky-500'`, `'text-green-500'`). When omitted, the icon inherits its color from the surrounding text context.
 </ParamField>
 
+## Icon Sources
+
+Icons for the skills grid come from two sources:
+
+**`@/components/Icons/SkillIcons`** — a local re-export module at `src/components/Icons/SkillIcons.tsx` that provides named aliases for ten `react-icons/si` components:
+
+```typescript
+import {
+  ReactIcon, TypeScriptIcon, JavaScriptIcon, NextJsIcon, NodeJsIcon,
+  TailwindIcon, HTMLIcon, CSSIcon, FigmaIcon, GitIcon,
+} from '@/components/Icons/SkillIcons';
+```
+
+**react-icons packages** — imported directly in `src/components/About.tsx`. The project already uses imports from these six packages:
+
+| Package | Prefix | Examples |
+|---|---|---|
+| `react-icons/di` | `Di` | `DiDocker`, `DiMongodb` |
+| `react-icons/fa` | `Fa` | `FaAngular`, `FaPython` |
+| `react-icons/fa6` | `Fa` | `FaDocker`, `FaVuejs` |
+| `react-icons/pi` | `Pi` | `PiNotionLogoBold` |
+| `react-icons/si` | `Si` | `SiMongodb`, `SiPostgresql` |
+| `react-icons/bi` | `Bi` | `BiLogoVisualStudio` |
+
 ## Adding a Skill
 
 <Steps>
-  <Step title="Find the icon in react-icons">
-    Browse [react-icons.github.io/react-icons](https://react-icons.github.io/react-icons/) to locate the icon you want to add. Note the icon name and its package. The project already uses imports from these packages:
-
-    | Package | Prefix | Examples |
-    |---|---|---|
-    | `react-icons/di` | `Di` | `DiDocker`, `DiMongodb` |
-    | `react-icons/fa` | `Fa` | `FaAngular`, `FaPython` |
-    | `react-icons/fa6` | `Fa` | `FaDocker`, `FaVuejs` |
-    | `react-icons/pi` | `Pi` | `PiNotionLogoBold` |
-    | `react-icons/si` | `Si` | `SiMongodb`, `SiPostgresql` |
-    | `react-icons/bi` | `Bi` | `BiLogoVisualStudio` |
+  <Step title="Find the icon">
+    Browse [react-icons.github.io/react-icons](https://react-icons.github.io/react-icons/) to locate the icon you want to add. Note the icon name and its package. If an appropriate icon already exists in `src/components/Icons/SkillIcons.tsx`, you can import it from there instead.
   </Step>
   <Step title="Import the icon">
     Add a named import for the icon at the top of `src/components/About.tsx`. If the package is already imported, add the icon name to the existing import statement. If it is a new package, add a new import line.

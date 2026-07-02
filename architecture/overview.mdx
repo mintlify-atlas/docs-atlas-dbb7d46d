@@ -1,7 +1,7 @@
 ---
 title: "Portfolio Moderno Architecture and Project Structure"
 sidebarTitle: "Overview"
-description: "Understand Portfolio Moderno's single-page application architecture: Vite build pipeline, React component tree, path aliases, and data flow between components."
+description: "Understand Portfolio Moderno's SPA architecture: Vite build pipeline, React component tree, path aliases, and data flow between components."
 ---
 
 Portfolio Moderno is a single-page application (SPA) built by Nicolas Grajales Hoyos. The browser loads a single `index.html` entry point, which bootstraps a Vite-powered development server and build pipeline. At runtime, React mounts the entire application into the `#root` div via `src/main.tsx`, hydrating the component tree from a single root `<App />` component. Because all navigation stays on one page, section transitions are handled through smooth-scroll anchor links rather than a client-side router.
@@ -68,12 +68,12 @@ const useTheme = (): [Theme, () => void] => {
 
 Defined in `Hero.tsx`. Produces an animated typing illusion that cycles through an array of strings. Returns the currently-visible substring so the component can render it alongside a blinking cursor.
 
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `words` | `string[]` | — | Array of phrases to cycle through |
-| `typeSpeed` | `number` | `150` | Milliseconds per character when typing |
-| `deleteSpeed` | `number` | `100` | Milliseconds per character when deleting |
-| `delay` | `number` | `1000` | Pause in ms after a word is fully typed |
+| Parameter | Type | Signature default | Call-site value (Hero.tsx) | Description |
+|---|---|---|---|---|
+| `words` | `string[]` | — | *(required)* | Array of phrases to cycle through |
+| `typeSpeed` | `number` | `150` | `100` | Milliseconds per character when typing |
+| `deleteSpeed` | `number` | `100` | `50` | Milliseconds per character when deleting |
+| `delay` | `number` | `1000` | `2000` | Pause in ms after a word is fully typed before deletion begins |
 
 ```typescript
 const useTypingEffect = (
@@ -165,6 +165,10 @@ export default defineConfig(({ mode }) => {
       host: '0.0.0.0',
     },
     plugins: [react()], // @vitejs/plugin-react — enables Fast Refresh
+    define: {
+      'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
+      'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, 'src'), // @/ maps to src/

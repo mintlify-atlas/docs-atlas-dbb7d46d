@@ -112,8 +112,16 @@ After running `npm run build`, the `dist/` directory contains a fully static sit
         Vite will now prefix all generated asset paths with `/portafolio/`, matching the sub-path GitHub Pages will serve the site from.
       </Step>
 
+      <Step title="Install the gh-pages package">
+        The `gh-pages` package is not included in the project's dependencies. Install it as a dev dependency before deploying:
+
+        ```bash
+        npm install --save-dev gh-pages
+        ```
+      </Step>
+
       <Step title="Deploy dist/ to the gh-pages branch">
-        Use the `gh-pages` npm package to publish the contents of `dist/` to a dedicated `gh-pages` branch in one command:
+        Use the `gh-pages` package to publish the contents of `dist/` to a dedicated `gh-pages` branch in one command:
 
         ```bash
         npx gh-pages -d dist

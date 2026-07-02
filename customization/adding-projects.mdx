@@ -38,6 +38,19 @@ Each entry in the `projects` array must conform to the `Project` interface defin
   The URL of the source code repository (e.g., a GitHub link). When provided, a GitHub icon button appears on the card on hover. When omitted, the button is hidden entirely.
 </ParamField>
 
+## Existing Projects
+
+The portfolio currently ships with four projects defined in `src/components/Projects.tsx`. Their images are stored in `public/icons/`:
+
+| ID | Title | Image file |
+|---|---|---|
+| 1 | DSS Comparador de Países Backend | `backend.webp` |
+| 2 | DSS Comparador de Países Frontend | `frontend.webp` |
+| 3 | Sitio Web de Portafolio | `portafolio.png` |
+| 4 | Sistema para Empresa de Arepas | `arepas.png` |
+
+When you add a fifth project, use `id: 5` as the next available integer.
+
 ## Adding a Project
 
 <Steps>

@@ -55,6 +55,8 @@ theme: {
 
 `font-sans` is the default body font set on the `<body>` element in `index.html`. `font-heading` is applied to all section headings, card titles, and the navigation logo.
 
+Tailwind references these font names, but the fonts themselves must be loaded by the browser. Google Fonts are loaded by adding a `<link>` tag inside the `<head>` of `index.html`. Without this tag, the browser falls back to the system sans-serif font instead of rendering Inter or Poppins.
+
 To switch to different fonts:
 
 <Steps>
@@ -62,7 +64,18 @@ To switch to different fonts:
     Pick your desired font families from [fonts.google.com](https://fonts.google.com). Note the exact font names as they appear in the Google Fonts URL (e.g., `Nunito`, `Outfit`, `Space+Grotesk`).
   </Step>
   <Step title="Update the font import in index.html">
-    Open `index.html` and add or update a Google Fonts `<link>` tag inside the `<head>` element to load your chosen fonts. For example, to use Outfit for body text and Space Grotesk for headings:
+    Open `index.html` and add or update a Google Fonts `<link>` tag inside the `<head>` element to load your chosen fonts. For example, to load Inter and Poppins (the current defaults):
+
+    ```html index.html
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    ```
+
+    To switch to different fonts, replace the family names in the URL. For example, to use Outfit for body text and Space Grotesk for headings:
 
     ```html index.html
     <link rel="preconnect" href="https://fonts.googleapis.com" />
