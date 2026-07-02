@@ -1,0 +1,96 @@
+---
+title: "Update the Skills Grid in Portfolio Moderno"
+sidebarTitle: "Updating Skills"
+description: "How to add, remove, and reorder technologies in the About section skills grid by editing the skills array and importing icons from react-icons."
+---
+
+The skills grid in the About section is driven by a `skills: Skill[]` array defined at the top of `src/components/About.tsx`. Each entry in the array specifies the skill's display name, a react-icons component to render as the icon, and an optional Tailwind CSS color class applied to that icon. The grid automatically accommodates any number of entries by wrapping across rows.
+
+## The Skill Type
+
+Each object in the `skills` array must conform to the `Skill` interface defined in `src/types.ts`.
+
+<ParamField path="name" type="string" required>
+  The display label rendered below the icon inside each skill card (e.g., `'React'`, `'Docker'`, `'PostgreSQL'`).
+</ParamField>
+
+<ParamField path="icon" type="React.FC<{ className?: string }>" required>
+  A react-icons component (or any functional component that accepts a `className` prop). The component is rendered at `h-10 w-10` size. All react-icons components satisfy this interface out of the box.
+</ParamField>
+
+<ParamField path="className" type="string">
+  A Tailwind CSS utility class applied to the icon element to set its color (e.g., `'text-sky-500'`, `'text-green-500'`). When omitted, the icon inherits its color from the surrounding text context.
+</ParamField>
+
+## Adding a Skill
+
+<Steps>
+  <Step title="Find the icon in react-icons">
+    Browse [react-icons.github.io/react-icons](https://react-icons.github.io/react-icons/) to locate the icon you want to add. Note the icon name and its package. The project already uses imports from these packages:
+
+    | Package | Prefix | Examples |
+    |---|---|---|
+    | `react-icons/di` | `Di` | `DiDocker`, `DiMongodb` |
+    | `react-icons/fa` | `Fa` | `FaAngular`, `FaPython` |
+    | `react-icons/fa6` | `Fa` | `FaDocker`, `FaVuejs` |
+    | `react-icons/pi` | `Pi` | `PiNotionLogoBold` |
+    | `react-icons/si` | `Si` | `SiMongodb`, `SiPostgresql` |
+    | `react-icons/bi` | `Bi` | `BiLogoVisualStudio` |
+  </Step>
+  <Step title="Import the icon">
+    Add a named import for the icon at the top of `src/components/About.tsx`. If the package is already imported, add the icon name to the existing import statement. If it is a new package, add a new import line.
+
+    ```typescript
+    // Adding to an existing import:
+    import { SiMongodb, SiPostgresql, SiKubernetes } from 'react-icons/si';
+
+    // Or adding a brand-new package:
+    import { SiKubernetes } from 'react-icons/si';
+    ```
+  </Step>
+  <Step title="Add an entry to the skills array">
+    Append a new object to the `skills` array in `src/components/About.tsx`. Set the `className` to a Tailwind color class that matches the technology's brand color.
+
+    ```typescript
+    { name: 'Kubernetes', icon: SiKubernetes, className: 'text-blue-600' },
+    ```
+  </Step>
+  <Step title="Save and verify">
+    Save the file. Vite's HMR will update the skills grid in the browser instantly. The new card slides into the grid in its array position with the staggered fade-in animation.
+  </Step>
+</Steps>
+
+## Removing a Skill
+
+To remove a skill, delete its object from the `skills` array in `src/components/About.tsx`. If the icon component you removed is no longer referenced anywhere else in the file, also remove it from its import statement to keep the bundle clean. Unused imports will cause lint warnings in most editor setups.
+
+## Grid Layout
+
+The skills grid uses a responsive column count defined with Tailwind breakpoint utilities:
+
+```typescript
+// From About.tsx — the grid container class:
+'grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-6 max-w-3xl mx-auto'
+```
+
+| Breakpoint | Columns |
+|---|---|
+| Default (mobile) | 3 |
+| `sm` (≥640px) | 4 |
+| `md` (≥768px) | 5 |
+
+The `max-w-3xl mx-auto` container centers the grid and caps its width. With more than five skills, the grid simply wraps onto additional rows automatically — no configuration change is needed.
+
+## Staggered Animation
+
+Each skill card uses an inline `transitionDelay` to create a cascading reveal effect when the About section scrolls into view:
+
+```typescript
+style={{ transitionDelay: `${index * 100}ms`, ... }}
+```
+
+The `index` is the zero-based position of the skill in the array. The first card appears immediately, the second after 100 ms, the third after 200 ms, and so on. If you add many skills, the last cards in the array will take noticeably longer to fully appear on scroll. Reduce the multiplier (e.g., from `100` to `50`) to speed up the cascade with a large skill set.
+
+<Tip>
+  Use Tailwind's named color classes to match each icon's official brand color for a polished look. For example: `text-sky-500` for React, `text-yellow-400` for JavaScript, `text-orange-600` for HTML5, and `text-teal-500` for Tailwind CSS. You can preview all available Tailwind color shades at [tailwindcss.com/docs/customizing-colors](https://tailwindcss.com/docs/customizing-colors).
+</Tip>

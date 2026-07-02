@@ -1,0 +1,69 @@
+---
+title: "Portfolio Moderno: Modern React Portfolio Site"
+sidebarTitle: "Introduction"
+description: "Portfolio Moderno is a single-page React 19 portfolio built with TypeScript, Vite, and Tailwind CSS. Explore its features, tech stack, and project structure."
+---
+
+Portfolio Moderno is the personal portfolio of Nicolas Grajales Hoyos — a single-page application (SPA) built with React 19, TypeScript, Vite 6, and Tailwind CSS 3. It showcases projects, skills, and contact information through a polished, performant, and fully responsive interface, demonstrating modern front-end development practices from dark-mode theming to scroll-triggered animations.
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="Dark / Light Mode Toggle" icon="moon">
+    Theme preference is persisted in `localStorage` and automatically seeded from the OS-level `prefers-color-scheme` media query on first visit. Switching is instant — Tailwind's `darkMode: 'class'` strategy flips a single class on `<html>`.
+  </Card>
+  <Card title="Animated Typing Effect" icon="terminal">
+    The Hero section cycles through role titles using a custom typing animation driven by a `blink` keyframe defined in `tailwind.config.js`, giving the landing section a dynamic, developer-centric feel.
+  </Card>
+  <Card title="Scroll-Triggered Animations" icon="eye">
+    Every section fades in with a `fadeInUp` keyframe as it enters the viewport. Visibility is tracked with the native `IntersectionObserver` API — no animation library required.
+  </Card>
+  <Card title="Fully Responsive Design" icon="mobile">
+    Layouts are built entirely with Tailwind utility classes. On small screens the navigation collapses into a hamburger menu managed by the `Header` component, ensuring a seamless experience across mobile, tablet, and desktop.
+  </Card>
+  <Card title="Project Cards" icon="rectangle-stack">
+    The Projects section renders typed `Project` objects (defined in `src/types.ts`) as cards with hover effects, technology tag badges, and optional links to GitHub repositories and live demos.
+  </Card>
+  <Card title="18-Icon Skills Grid" icon="grid-2x2">
+    The About section displays an 18-icon skills grid powered by React Icons 5.5, with each icon component typed as `React.FC<{ className?: string }>` via the shared `Skill` interface in `src/types.ts`.
+  </Card>
+</CardGroup>
+
+## Tech Stack
+
+| Technology | Role |
+|---|---|
+| **React 19** | UI component library and application runtime |
+| **TypeScript ~5.8** | Static typing for props, state, and shared data models |
+| **Vite 6** | Dev server with HMR and production bundler |
+| **Tailwind CSS 3.4** | Utility-first styling, custom design tokens, and keyframe animations |
+| **React Icons 5.5** | Tree-shakeable icon library covering skills and social links |
+
+## Project Structure
+
+```text
+portafolio/
+├── public/
+│   └── icons/               # Static icon assets served at root
+├── src/
+│   ├── App.tsx              # Root component — theme hook, layout shell
+│   ├── types.ts             # Shared TypeScript interfaces (Project, Skill)
+│   ├── index.tsx            # ReactDOM.createRoot entry point
+│   ├── index.css            # Global styles and Tailwind directives
+│   └── components/
+│       ├── Header.tsx       # Sticky nav, theme toggle, mobile menu
+│       ├── Hero.tsx         # Landing section with typing animation
+│       ├── About.tsx        # Bio copy and skills grid
+│       ├── Projects.tsx     # Project card grid
+│       ├── Contact.tsx      # Contact form / links section
+│       ├── Footer.tsx       # Footer with social links
+│       └── icons/
+│           ├── SkillIcons.tsx   # Skill icon components
+│           └── SocialIcons.tsx  # Social platform icon components
+├── tailwind.config.js       # Design tokens, dark mode, custom animations
+└── vite.config.ts           # Dev server, path aliases, PostCSS config
+```
+
+<Note>
+  All in-page navigation uses anchor links — `#home`, `#about`, `#projects`, and `#contact` — rather than a client-side router. The `Header` component intercepts these links and applies smooth scrolling so transitions between sections feel native and instant without adding a routing dependency.
+</Note>

@@ -1,0 +1,121 @@
+---
+title: "Styling, Colors, and Fonts in Portfolio Moderno"
+sidebarTitle: "Styling"
+description: "Customize Portfolio Moderno's color palette, typography, and animations by editing tailwind.config.js. Covers the primary brand color, dark mode tokens, and font families."
+---
+
+Portfolio Moderno's visual style is controlled almost entirely through `tailwind.config.js`. Custom color tokens, font families, and keyframe animations are all defined inside the `theme.extend` block, meaning they extend Tailwind's defaults rather than replacing them. Any change to this file is picked up by Vite's dev server immediately via HMR, and is compiled into the production build automatically.
+
+## Changing the Primary Color
+
+The `primary` token — currently set to `#06b6d4` (Tailwind's Cyan 500) — is the site's main brand color. It appears on links, skill and tag badges, hover effects, the typing cursor in the Hero section, and the main call-to-action button. Change both `primary` and its darker companion `primary-hover` together to keep hover states consistent:
+
+```javascript tailwind.config.js
+theme: {
+  extend: {
+    colors: {
+      'primary': '#8b5cf6',       // change to your brand color
+      'primary-hover': '#7c3aed', // darker shade for hover states
+    }
+  }
+}
+```
+
+After saving, every component that uses `bg-primary`, `text-primary`, `border-primary`, or `hover:bg-primary-hover` will update simultaneously — no per-component edits required.
+
+## All Color Tokens
+
+The full set of six custom tokens currently defined in `tailwind.config.js` is listed below.
+
+| Token | Default | Usage |
+|---|---|---|
+| `primary` | `#06b6d4` | Links, badges, typing cursor, CTA button |
+| `primary-hover` | `#0891b2` | Hover state on primary elements |
+| `dark` | `#0f172a` | Dark mode page background |
+| `dark-secondary` | `#1e293b` | Dark mode card and section background |
+| `medium` | `#64748b` | Muted body text |
+| `light` | `#f1f5f9` | Light-colored text on dark backgrounds |
+
+These tokens are used via standard Tailwind utility classes (e.g., `bg-dark`, `text-medium`, `dark:bg-dark-secondary`) across every component in `src/components/`.
+
+## Changing Fonts
+
+Two font families are registered under `theme.extend.fontFamily` in `tailwind.config.js`:
+
+```javascript tailwind.config.js
+theme: {
+  extend: {
+    fontFamily: {
+      sans: ['Inter', 'sans-serif'],       // body text — applied via font-sans
+      heading: ['Poppins', 'sans-serif'],  // headings — applied via font-heading
+    },
+  }
+}
+```
+
+`font-sans` is the default body font set on the `<body>` element in `index.html`. `font-heading` is applied to all section headings, card titles, and the navigation logo.
+
+To switch to different fonts:
+
+<Steps>
+  <Step title="Choose your fonts">
+    Pick your desired font families from [fonts.google.com](https://fonts.google.com). Note the exact font names as they appear in the Google Fonts URL (e.g., `Nunito`, `Outfit`, `Space+Grotesk`).
+  </Step>
+  <Step title="Update the font import in index.html">
+    Open `index.html` and add or update a Google Fonts `<link>` tag inside the `<head>` element to load your chosen fonts. For example, to use Outfit for body text and Space Grotesk for headings:
+
+    ```html index.html
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    ```
+  </Step>
+  <Step title="Update tailwind.config.js">
+    Replace the font names in the `fontFamily` block to match the names you loaded:
+
+    ```javascript tailwind.config.js
+    fontFamily: {
+      sans: ['Outfit', 'sans-serif'],
+      heading: ['Space Grotesk', 'sans-serif'],
+    },
+    ```
+  </Step>
+</Steps>
+
+## Custom Animations
+
+Five custom keyframe animations are defined in `tailwind.config.js` and used across components:
+
+| Animation class | Duration | Where used |
+|---|---|---|
+| `animate-float` | `6s ease-in-out infinite` | Profile photo in the About section |
+| `animate-blink` | `1s steps(1) infinite` | Typing cursor in the Hero section |
+| `animate-tilt` | `10s linear infinite` | Decorative tilt effect on Hero elements |
+| `animate-gradient-shift` | `15s ease infinite` | Hero section gradient background |
+| `animate-fade-in-up` | `0.8s ease-out forwards` | Initial page load fade-in |
+
+To adjust the duration of any animation, edit the corresponding value in the `animation` block. For example, to slow the floating profile photo from 6 seconds to 10 seconds:
+
+```javascript tailwind.config.js
+animation: {
+  'float': 'float 10s ease-in-out infinite', // changed from 6s
+},
+```
+
+The `keyframes` block directly beneath `animation` defines the start and end positions for each effect. You can modify the keyframe values themselves — for instance, increasing the `translateY` value in the `float` keyframes to make the photo bob up and down over a larger distance:
+
+```javascript tailwind.config.js
+keyframes: {
+  float: {
+    '0%, 100%': { transform: 'translateY(0px)' },
+    '50%': { transform: 'translateY(-20px)' }, // increased from -10px
+  }
+}
+```
+
+<Warning>
+  The `dark` and `dark-secondary` tokens are used extensively across every component as the dark mode page and card backgrounds. Changing either value will update the entire dark mode color scheme simultaneously — all sections, cards, navbars, and modals will reflect the new color at once. Test your replacement colors carefully in both light and dark modes before deploying.
+</Warning>

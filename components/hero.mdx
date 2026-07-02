@@ -1,0 +1,154 @@
+---
+title: "Hero Component: Animated Landing Section"
+sidebarTitle: "Hero"
+description: "The Hero section displays a full-viewport animated introduction with a typing effect, floating profile photo, and gradient background that fades in on page load."
+---
+
+The `Hero` component is the first section a visitor sees, spanning the full viewport height (`min-h-screen`). It opens with an animated headline and a continuously cycling typing effect that highlights Nicolas's roles, a circular profile photo wrapped in a gradient glow, and a colour-shifting gradient background. The entire section fades and slides into view once the browser's `IntersectionObserver` confirms it is on screen.
+
+## Props
+
+`Hero` accepts no external props. All data — typed words, profile photo URL, and gradient classes — is defined internally.
+
+## `useTypingEffect` Hook
+
+The typing animation is powered by a custom hook defined at the top of `Hero.tsx`. It cycles through an array of strings, typing each character at `typeSpeed` ms/char, pausing for `delay` ms once the word is complete, then deleting at `deleteSpeed` ms/char before moving to the next word.
+
+```typescript
+const useTypingEffect = (
+  words: string[],
+  typeSpeed = 150,
+  deleteSpeed = 100,
+  delay = 1000
+): string => {
+  const [text, setText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [wordIndex, setWordIndex] = useState(0);
+  // ... effect logic
+  return text;
+};
+```
+
+The hook is called in `Hero` with these arguments:
+
+```typescript
+const typedText = useTypingEffect(
+  [
+    'Desarrollador full stack',
+    'Creador de experiencias digitales',
+    'Soy un entusiasta de las monedas digitales y el hacking ético',
+  ],
+  100,  // typeSpeed  (ms per character)
+  50,   // deleteSpeed (ms per character)
+  2000  // delay after full word (ms)
+);
+```
+
+The returned `typedText` string is rendered next to a blinking cursor element (`animate-blink`).
+
+## Behavior
+
+### Fade-in via `IntersectionObserver`
+
+A `useRef` attaches to the `<section>` element. An `IntersectionObserver` with `threshold: 0.1` watches it; as soon as 10 % of the section enters the viewport, `isVisible` flips to `true` and is never reset (the observer is disconnected after the first trigger). This drives two transitions:
+
+| Element | Hidden state | Visible state |
+|---------|-------------|---------------|
+| Section wrapper | `opacity-0` | `opacity-100` |
+| Text column | `translate-y-10 opacity-0` | `translate-y-0 opacity-100` |
+| Photo column | `scale-90 opacity-0` | `scale-100 opacity-100` (200 ms delay) |
+
+### Gradient background
+
+An absolutely-positioned `<div>` fills the section with a dual-mode gradient that continuously animates position:
+
+```text
+bg-gradient-to-br
+  from-cyan-100 via-white to-blue-100          ← light mode
+  dark:from-slate-900 dark:via-dark dark:to-slate-800
+bg-[length:200%_200%] animate-gradient-shift
+```
+
+### Profile photo and glow ring
+
+The circular photo is wrapped in a `group` container that drives two simultaneous animations:
+
+- **`animate-float`** — a gentle vertical bob on the outer `div`.
+- **`animate-tilt`** — a subtle 3-D tilt on the gradient glow ring behind the photo.
+
+The glow ring uses:
+
+```text
+bg-gradient-to-r from-cyan-400 to-blue-500
+blur-lg opacity-50 group-hover:opacity-100
+```
+
+The image itself scales up on hover via `group-hover:scale-110`.
+
+## Usage Example
+
+`Hero` is placed directly inside `<main>` in `App.tsx`, immediately after the fixed `Header`:
+
+```typescript
+import Hero from '@/components/Hero';
+
+const App: React.FC = () => (
+  <div className="flex flex-col min-h-screen">
+    <Header theme={theme} toggleTheme={toggleTheme} />
+    <main className="flex-grow">
+      <Hero />
+      {/* other sections */}
+    </main>
+  </div>
+);
+```
+
+## Customization
+
+<AccordionGroup>
+  <Accordion title="Changing the typed words">
+    Edit the array passed to `useTypingEffect` inside `Hero.tsx`. Each string will be typed, paused, and deleted in order, looping indefinitely:
+
+    ```typescript
+    const typedText = useTypingEffect(
+      [
+        'Backend Engineer',
+        'Open-Source Contributor',
+        'Cloud Architecture enthusiast',
+      ],
+      100, 50, 2000
+    );
+    ```
+  </Accordion>
+
+  <Accordion title="Replacing the profile photo">
+    The `src` attribute of the `<img>` tag points to the GitHub avatar CDN. Swap it for any publicly accessible URL or a local asset:
+
+    ```typescript
+    <img
+      src="/images/my-photo.jpg"
+      alt="Foto de perfil"
+      className="w-full h-full object-cover ..."
+    />
+    ```
+  </Accordion>
+
+  <Accordion title="Updating the gradient colors">
+    The background gradient classes live on the absolutely-positioned overlay `<div>`. Change `from-*`, `via-*`, and `to-*` Tailwind tokens to match your brand palette:
+
+    ```text
+    from-violet-100 via-white to-purple-100
+    dark:from-slate-900 dark:via-dark dark:to-violet-950
+    ```
+  </Accordion>
+
+  <Accordion title="Adjusting typing speeds">
+    Pass different millisecond values when calling the hook. Lower numbers type/delete faster; higher numbers are slower and more dramatic:
+
+    ```typescript
+    const typedText = useTypingEffect(words, 80, 40, 1500);
+    //                                       ↑   ↑   ↑
+    //                                typeSpeed deleteSpeed delay
+    ```
+  </Accordion>
+</AccordionGroup>

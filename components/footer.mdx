@@ -1,0 +1,143 @@
+---
+title: "Footer Component: Copyright and Tagline"
+sidebarTitle: "Footer"
+description: "The Footer component renders a minimal dark bar with a dynamic copyright year, the developer's name, and a motivational tagline."
+---
+
+The `Footer` component closes the portfolio page with a slim, centred bar in the site's dark background colour. It requires no props and no state — its only logic is a single call to `new Date().getFullYear()` that ensures the copyright year is always current without any manual update. Below the copyright line sits a short motivational tagline in a slightly muted, smaller font.
+
+## Props
+
+`Footer` accepts no external props and holds no state.
+
+## Behavior
+
+### Dynamic copyright year
+
+The year displayed in the copyright notice is computed once at render time:
+
+```typescript
+const currentYear = new Date().getFullYear();
+```
+
+This means the footer will always read the correct year as soon as the page is rendered, even if the portfolio remains deployed across multiple years without code changes.
+
+### Tagline
+
+The line beneath the copyright reads:
+
+```text
+si lo puedes soñar lo puedes programar .
+```
+
+It is rendered at `text-xs` with `opacity-70` to keep it visually secondary to the copyright text.
+
+## Full Component Source
+
+```typescript
+import React from 'react';
+
+const Footer: React.FC = () => {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="bg-dark text-slate-400 py-8">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p className="text-sm">
+          &copy; {currentYear} Nicolas Grajales. Todos los derechos reservados.
+        </p>
+        <p className="text-xs mt-2 opacity-70">
+          si lo puedes soñar lo puedes programar .
+        </p>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
+```
+
+### Styling tokens
+
+| Class | Value / purpose |
+|-------|----------------|
+| `bg-dark` | Tailwind custom token `#0f172a` — matches the page's darkest background |
+| `text-slate-400` | Muted grey for all text in both light and dark modes |
+| `text-sm` | 0.875 rem — copyright line |
+| `text-xs` | 0.75 rem — tagline |
+| `opacity-70` | Slightly fades the tagline relative to the copyright |
+
+## Usage Example
+
+`Footer` is placed outside `<main>` in `App.tsx`, as the final child of the root flex column:
+
+```typescript
+import Footer from '@/components/Footer';
+
+const App: React.FC = () => (
+  <div className="flex flex-col min-h-screen">
+    <Header theme={theme} toggleTheme={toggleTheme} />
+    <main className="flex-grow">
+      <Hero />
+      <About />
+      <Projects />
+      <Contact />
+    </main>
+    <Footer />
+  </div>
+);
+```
+
+<Note>
+  The root `<div>` uses `flex flex-col min-h-screen` and `<main>` uses `flex-grow`, so the `Footer` is always pushed to the very bottom of the viewport even on short content pages.
+</Note>
+
+## Customization
+
+<AccordionGroup>
+  <Accordion title="Changing the developer name">
+    Edit the name inline in the copyright paragraph:
+
+    ```typescript
+    <p className="text-sm">
+      &copy; {currentYear} Your Name. Todos los derechos reservados.
+    </p>
+    ```
+  </Accordion>
+
+  <Accordion title="Updating the tagline">
+    Replace the string in the second `<p>` tag:
+
+    ```typescript
+    <p className="text-xs mt-2 opacity-70">
+      Build things that matter.
+    </p>
+    ```
+  </Accordion>
+
+  <Accordion title="Changing the background colour">
+    The `bg-dark` token is defined in `tailwind.config.js`. To use a different colour without touching the config, replace the class directly:
+
+    ```text
+    bg-slate-950   /* near-black Tailwind default */
+    bg-zinc-900    /* warm-dark alternative */
+    ```
+  </Accordion>
+
+  <Accordion title="Adding social links or extra columns">
+    Wrap the current content in a grid and add a second column for links. Import the relevant social icons from `@/components/Icons/SocialIcons`:
+
+    ```typescript
+    <footer className="bg-dark text-slate-400 py-8">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid md:grid-cols-2 gap-4 text-center md:text-left">
+          <p className="text-sm">&copy; {currentYear} Nicolas Grajales.</p>
+          <div className="flex justify-center md:justify-end gap-4">
+            {/* social icon links */}
+          </div>
+        </div>
+      </div>
+    </footer>
+    ```
+  </Accordion>
+</AccordionGroup>

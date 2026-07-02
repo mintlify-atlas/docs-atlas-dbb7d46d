@@ -1,0 +1,81 @@
+{
+  "projectType": "frontend",
+  "projectName": "Portfolio Moderno",
+  "projectDescription": "A modern, responsive personal portfolio website built with React, TypeScript, Vite, and Tailwind CSS, showcasing projects, skills, and contact information for Nicolas Grajales Hoyos.",
+  "theme": "willow",
+  "primaryColor": "#06b6d4",
+  "lightColor": "#f1f5f9",
+  "darkColor": "#0f172a",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Architecture",
+            "pages": [
+              "architecture/overview",
+              "architecture/components",
+              "architecture/theming"
+            ]
+          },
+          {
+            "group": "Components",
+            "pages": [
+              "components/header",
+              "components/hero",
+              "components/about",
+              "components/projects",
+              "components/contact",
+              "components/footer"
+            ]
+          },
+          {
+            "group": "Customization",
+            "pages": [
+              "customization/adding-projects",
+              "customization/updating-skills",
+              "customization/styling"
+            ]
+          },
+          {
+            "group": "Deployment",
+            "pages": [
+              "deployment/build",
+              "deployment/hosting"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Dark/light mode toggle with localStorage persistence and OS preference detection",
+    "Animated typing effect in the Hero section cycling through developer roles",
+    "IntersectionObserver-based scroll animations for fade-in transitions on all sections",
+    "Responsive design with Tailwind CSS utility classes and mobile hamburger menu",
+    "Project cards with hover zoom effects, tag badges, and GitHub/live-demo links",
+    "Skills grid displaying 18 technology icons from react-icons with hover interactions",
+    "Floating profile image animation with gradient glow effects",
+    "Single-page application with smooth scroll navigation anchored to section IDs"
+  ],
+  "publicApiSurface": [
+    "Header component — props: theme ('light' | 'dark'), toggleTheme (() => void)",
+    "Hero component — no props, uses useTypingEffect hook internally",
+    "About component — no props, renders skills grid from internal Skill[] array",
+    "Projects component — no props, renders cards from internal Project[] array",
+    "Contact component — no props, links to GitHub, LinkedIn, and Gmail",
+    "Footer component — no props, displays copyright year",
+    "Project interface — { id, title, description, imageUrl, tags, liveUrl?, codeUrl? }",
+    "Skill interface — { name, icon: React.FC<{ className? }>, className? }",
+    "useTypingEffect hook — (words, typeSpeed?, deleteSpeed?, delay?) => string",
+    "useTheme hook — () => [Theme, toggleTheme]"
+  ]
+}

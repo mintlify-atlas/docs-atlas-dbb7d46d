@@ -1,47 +1,100 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get Started with Portfolio Moderno"
+sidebarTitle: "Quickstart"
+description: "Clone Portfolio Moderno, install dependencies, and launch the Vite dev server in under five minutes. Covers npm, yarn, and bun workflows."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+This guide walks you from an empty directory to a fully running local development server for Portfolio Moderno. By the end you will have the Vite dev server running at `http://localhost:3000` with hot-module replacement enabled, ready for you to explore or customise the project.
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Prerequisites">
+    Portfolio Moderno requires **Node.js 18 or newer**. Verify your installed version before continuing:
 
     ```bash
-    npm install your-package
+    node --version
+    ```
+
+    The output should be `v18.x.x` or higher. If not, download the latest LTS release from [nodejs.org](https://nodejs.org).
+  </Step>
+
+  <Step title="Clone the Repository">
+    Clone the repository from GitHub and move into the project directory:
+
+    ```bash
+    git clone https://github.com/nicolasgrajaleshoyos/portafolio.git && cd portafolio
     ```
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
 
-    ```bash
-    your-cli init
-    ```
+  <Step title="Install Dependencies">
+    Install all required packages using your preferred package manager:
+
+    <CodeGroup>
+      ```bash npm
+      npm install
+      ```
+
+      ```bash yarn
+      yarn install
+      ```
+
+      ```bash bun
+      bun install
+      ```
+    </CodeGroup>
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
 
-    ```bash
-    your-cli start
+  <Step title="Start the Dev Server">
+    Launch the Vite development server with hot-module replacement:
+
+    <CodeGroup>
+      ```bash npm
+      npm run dev
+      ```
+
+      ```bash yarn
+      yarn dev
+      ```
+
+      ```bash bun
+      bun run dev
+      ```
+    </CodeGroup>
+
+    The server binds to port **3000** as configured in `vite.config.ts` under `server.port: 3000`. It also listens on `host: '0.0.0.0'`, making it reachable from other devices on the same local network.
+  </Step>
+
+  <Step title="Open in Browser">
+    Navigate to the local URL in your browser:
+
     ```
+    http://localhost:3000
+    ```
+
+    You should see the Portfolio Moderno landing page with the Hero typing animation running. Any file change in `src/` will trigger an instant HMR update without a full page reload.
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## Available Scripts
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
+The following scripts are defined in `package.json` and can be run with npm, yarn, or bun:
+
+| Script | Command | Description |
+|---|---|---|
+| `dev` | `npm run dev` | Start the Vite development server with HMR on port 3000 |
+| `build` | `npm run build` | Compile TypeScript and bundle the app for production into `dist/` |
+| `preview` | `npm run preview` | Serve the production build locally to verify the output before deploying |
+
+## Path Aliases
+
+Vite is configured with a `@/` path alias that resolves to the `src/` directory. This is set up in `vite.config.ts` under `resolve.alias`:
+
+```typescript
+import Header from '@/components/Header';
+import { type Project } from '@/types';
+```
+
+Using `@/` keeps imports clean and refactoring-safe — you never need relative `../../../` chains regardless of how deeply nested a component is.
+
+<Tip>
+  All three package manager lockfiles — `package-lock.json` (npm), `yarn.lock` (yarn), and `bun.lock` (bun) — are committed to the repository. Use whichever one matches the package manager already set up in your environment to ensure deterministic, reproducible installs.
 </Tip>
